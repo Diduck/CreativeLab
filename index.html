@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Festival International du Film d'Animation d'Annecy 2026 — 50e edition. Programme, tarifs, accreditations et infos pratiques. 21-27 juin 2026.">
+<title>Festival International du Film d'Animation d'Annecy 2026 — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Mulish:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ========== RESET ========== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #FFFFFF;
+  color: #000000;
+  font-family: 'Mulish', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+:root {
+  --violet: #AD68FF;
+  --violet-dark: #8B3FE0;
+  --blue: #008CFF;
+  --lime: #D5FB00;
+  --lime-dark: #A8C900;
+  --black: #000000;
+  --white: #FFFFFF;
+  --muted: #6B6B6B;
+  --muted-light: #999999;
+  --border: rgba(0,0,0,0.12);
+  --border-light: rgba(0,0,0,0.08);
+}
+
+/* ========== TOPBAR ========== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  transition: background 0.3s, padding 0.3s;
+}
+.topbar.scrolled {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 32px;
+}
+.topbar__logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.topbar__cta {
+  display: inline-block;
+  padding: 7px 20px;
+  background: var(--lime);
+  color: var(--black);
+  font-family: 'Mulish', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border-radius: 100px;
+  transition: background 0.2s;
+}
+.topbar__cta:hover { background: var(--white); }
+
+/* ========== BURGER ========== */
+.burger {
+  width: 28px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  z-index: 110;
+}
+.burger__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.burger.active .burger__line:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.burger.active .burger__line:nth-child(2) {
+  opacity: 0;
+}
+.burger.active .burger__line:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ========== OVERLAY NAV ========== */
+.overlay-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0,0,0,0.92);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.overlay-nav.open {
+  opacity: 1;
+  visibility: visible;
+}
+.overlay-nav__inner {
+  text-align: right;
+  padding-right: 56px;
+  margin-left: auto;
+}
+.overlay-nav__label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 32px;
+  font-weight: 700;
+}
+.overlay-nav__link {
+  display: block;
+  color: var(--white);
+  text-decoration: none;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(20px, 3vw, 32px);
+  text-transform: uppercase;
+  line-height: 1.3;
+  padding: 6px 0;
+  transition: color 0.2s;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.overlay-nav.open .overlay-nav__link {
+  opacity: 1;
+  transform: translateY(0);
+}
+.overlay-nav__link:nth-child(2) { transition-delay: 0.05s; }
+.overlay-nav__link:nth-child(3) { transition-delay: 0.10s; }
+.overlay-nav__link:nth-child(4) { transition-delay: 0.15s; }
+.overlay-nav__link:nth-child(5) { transition-delay: 0.20s; }
+.overlay-nav__link:nth-child(6) { transition-delay: 0.25s; }
+.overlay-nav__link:nth-child(7) { transition-delay: 0.30s; }
+.overlay-nav__link:nth-child(8) { transition-delay: 0.35s; }
+.overlay-nav__link:hover { color: var(--lime); }
+.overlay-nav__link span {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin-right: 12px;
+  font-weight: 400;
+}
+.overlay-nav__bottom {
+  margin-top: 48px;
+  text-align: right;
+}
+.overlay-nav__hashtags {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--violet);
+  margin-bottom: 20px;
+}
+.overlay-nav__cta {
+  display: inline-block;
+  padding: 12px 32px;
+  background: var(--lime);
+  color: var(--black);
+  font-family: 'Mulish', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border-radius: 100px;
+  transition: background 0.2s;
+}
+.overlay-nav__cta:hover { background: var(--white); }
+
+/* ========== MAIN ========== */
+.main {
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.main__content {
+  padding: 0 56px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ========== HEADER BANNER ========== */
+.header-banner {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 120px 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.header-banner__img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--black) url('hero.webp') center/cover no-repeat;
+}
+.header-banner__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%);
+}
+.header-banner__top {
+  position: relative;
+  z-index: 4;
+  padding: 80px 64px 40px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  justify-content: center;
+}
+.header-banner__title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(36px, 6vw, 80px);
+  text-transform: uppercase;
+  line-height: 0.92;
+  color: var(--white);
+  text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+.header-banner__edition {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--lime);
+  margin-top: 10px;
+}
+.header-banner__bottom {
+  position: relative;
+  z-index: 4;
+  padding: 40px 64px 80px 64px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 24px;
+  flex-shrink: 0;
+}
+.header-banner__dates {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(14px, 2vw, 20px);
+  color: var(--white);
+  font-weight: 700;
+}
+.header-banner__slogan {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  font-style: italic;
+}
+.header-banner__location {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+/* ========== SCROLL ARROW ========== */
+.scroll-arrow {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  opacity: 0.5;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+.scroll-arrow:hover { opacity: 1; }
+.scroll-arrow__text {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+.scroll-arrow__icon {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
+  transform: rotate(45deg);
+  animation: bounce-arrow 1.5s ease-in-out infinite;
+}
+
+/* ========== SECTION SPACING ========== */
+.section-block {
+  margin-bottom: 100px;
+}
+.section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.section-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(24px, 3.5vw, 40px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 48px;
+}
+
+/* ========== CRISTAL CARD ========== */
+.cristal-card {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 56px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 16px 48px rgba(0,0,0,0.12);
+  margin-bottom: 100px;
+}
+.cristal-card .grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: screen;
+}
+.cristal-card__shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.cristal-card .shape-tri-1 {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: var(--violet);
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  opacity: 0.3;
+}
+.cristal-card .shape-tri-2 {
+  position: absolute;
+  bottom: -15%;
+  right: 15%;
+  width: 200px;
+  height: 200px;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0.2;
+}
+.cristal-card__content {
+  position: relative;
+  z-index: 2;
+  /* Z-reading: label top-left, name big center-left, desc bottom-right */
+}
+.cristal-card__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--violet);
+  font-weight: 700;
+  margin-bottom: 32px;
+}
+.cristal-card__name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(56px, 10vw, 120px);
+  text-transform: uppercase;
+  line-height: 0.85;
+  margin-bottom: 32px;
+}
+.cristal-card__bottom {
+  display: flex;
+  justify-content: flex-end;
+}
+.cristal-card__meta {
+  text-align: right;
+  max-width: 400px;
+}
+.cristal-card__desc {
+  font-size: 16px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ========== HIGHLIGHTS ROW ========== */
+.highlights {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 100px;
+}
+.highlight-card {
+  flex: 1;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05), 0 8px 28px rgba(0,0,0,0.07);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.07), 0 12px 36px rgba(0,0,0,0.10);
+}
+.highlight-card--now {
+  background: var(--lime);
+  color: var(--black);
+  border: none;
+}
+.highlight-card__overline {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.highlight-card--now .highlight-card__overline {
+  color: var(--black);
+}
+.highlight-card__number {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.highlight-card__text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--black);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+.highlight-card__title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+.highlight-card__time {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+}
+
+/* ========== TAGS ========== */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-top: 8px;
+  margin-right: 4px;
+}
+.tag--masterclass, .tag--ceremonie, .tag--exclusivite {
+  background: var(--violet); color: var(--white);
+}
+.tag--panel, .tag--industrie, .tag--hors-competition, .tag--off-limits {
+  background: var(--blue); color: var(--white);
+}
+.tag--public, .tag--plein-air {
+  background: var(--lime); color: var(--black);
+}
+.tag--exposition, .tag--mifa-campus {
+  background: transparent;
+  border: 1.5px solid var(--black);
+  color: var(--black);
+}
+
+/* ========== PROGRAMME ========== */
+details {
+  margin-bottom: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+details[open] { margin-bottom: 24px; }
+.day-content__inner {
+  overflow: hidden;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--lime); }
+summary::before {
+  content: '+';
+  font-family: 'Space Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+details[open] > summary::before { content: '−'; transform: rotate(180deg); }
+summary .day-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.4;
+  margin-left: auto;
+}
+details.type-masterclass { border-left: 4px solid var(--violet); }
+details.type-competition { border-left: 4px solid var(--blue); }
+details.type-public { border-left: 4px solid var(--lime); }
+details.type-mixed { border-left: 4px solid var(--black); }
+
+.day-content__inner { padding: 8px 28px 28px 28px; }
+.day-event {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-light);
+  align-items: start;
+}
+.day-event:last-child { border-bottom: none; }
+.day-event__time {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.day-event__title {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.day-event__detail {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-style: italic;
+}
+.day-event__venue {
+  font-size: 11px;
+  color: var(--muted-light);
+  margin-top: 3px;
+}
+
+/* ========== INFOS ========== */
+.infos-grid {
+  display: flex;
+  gap: 24px;
+}
+.info-card {
+  flex: 1;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 28px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.info-card__title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.info-card__icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.info-card__text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ========== SPONSORS ========== */
+.sponsors-bar {
+  margin-top: 100px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
+}
+.sponsors-row { margin-bottom: 24px; }
+.sponsors-row__label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+.sponsors-row__list {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  margin-top: 100px;
+  padding: 40px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer__left {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.footer__right {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--violet);
+}
+
+
+/* ========== REVEAL ========== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========== INTRO ========== */
+.intro {
+  margin-bottom: 100px;
+}
+.intro__text {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 720px;
+}
+.intro__text strong {
+  opacity: 1;
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* ========== TARIFS — DARK TIER CARDS ========== */
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.tarif-card {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tarif-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.tarif-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.tarif-card--festival {
+  grid-column: span 2;
+  background: var(--lime);
+  color: var(--black);
+}
+.tarif-card--festival::before { background: var(--black); }
+.tarif-card--festival .tarif-card__sep {
+  border-top-color: rgba(0,0,0,0.15);
+}
+.tarif-card--festival .tarif-price-row__label {
+  color: var(--black);
+}
+.tarif-card--festival .tarif-price-row--best .tarif-price-row__label,
+.tarif-card--festival .tarif-price-row--best .tarif-price-row__value {
+  color: var(--black);
+}
+.tarif-card--etudiant::before { background: var(--violet); }
+.tarif-card--mifa::before { background: var(--blue); }
+.tarif-card--online::before { background: var(--blue); opacity: 0.7; }
+.tarif-card--pass74::before { background: var(--lime); opacity: 0.7; }
+
+.tarif-card__tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 100px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+.tarif-card--festival .tarif-card__tag { background: var(--black); color: var(--lime); }
+.tarif-card--etudiant .tarif-card__tag { background: var(--violet); color: var(--white); }
+.tarif-card--mifa .tarif-card__tag { background: var(--blue); color: var(--white); }
+.tarif-card--online .tarif-card__tag { border: 1px solid rgba(255,255,255,0.5); color: rgba(255,255,255,0.8); }
+.tarif-card--pass74 .tarif-card__tag { border: 1px solid rgba(255,255,255,0.5); color: rgba(255,255,255,0.8); }
+
+.tarif-card__name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tarif-card__sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 24px;
+}
+.tarif-card--festival .tarif-card__sub {
+  color: rgba(0,0,0,0.6);
+}
+.tarif-card__sep {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin: 0 0 16px;
+}
+.tarif-card__prices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+.tarif-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tarif-price-row__label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.55);
+}
+.tarif-price-row__value {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+.tarif-price-row--best .tarif-price-row__label {
+  opacity: 1;
+  color: var(--lime);
+}
+.tarif-price-row--best .tarif-price-row__value {
+  color: var(--lime);
+  font-size: 20px;
+}
+.tarif-price-row--na .tarif-price-row__value {
+  color: rgba(255,255,255,0.3);
+}
+
+/* ========== TARIF CTA ========== */
+.tarif-card__cta {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+}
+.tarif-card__cta:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+.tarif-card__cta:active { transform: scale(0.98); }
+.tarif-card--festival .tarif-card__cta { background: var(--black); color: var(--lime); }
+.tarif-card--festival .tarif-card__cta:hover { background: #222; }
+.tarif-card--etudiant .tarif-card__cta { background: var(--violet); color: var(--white); }
+.tarif-card--etudiant .tarif-card__cta:hover { background: var(--violet-dark); }
+.tarif-card--mifa .tarif-card__cta { background: var(--blue); color: var(--white); }
+.tarif-card--mifa .tarif-card__cta:hover { background: #006bcc; }
+.tarif-card--online .tarif-card__cta,
+.tarif-card--pass74 .tarif-card__cta { background: rgba(255,255,255,0.12); color: var(--white); }
+.tarif-card--online .tarif-card__cta:hover,
+.tarif-card--pass74 .tarif-card__cta:hover { background: rgba(255,255,255,0.2); }
+
+.tarif-card__notice {
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+/* ========== FOCUS VISIBLE GLOBAL ========== */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* ========== SKIP LINK ========== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--violet);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  z-index: 200;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ========== MIFA CARD ========== */
+.mifa-card {
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 56px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 100px;
+}
+.mifa-card__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 16px;
+}
+.mifa-card__title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+.mifa-card__desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+.mifa-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.mifa-stat__number {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+}
+.mifa-stat__text {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.75);
+  margin-top: 4px;
+}
+
+/* ========== INFOS GRID EXTENDED ========== */
+.infos-grid--large {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ========== FOOTER EXTENDED ========== */
+.footer__socials {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.footer__socials a {
+  color: var(--violet);
+  text-decoration: none;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+}
+.footer__socials a:hover { opacity: 0.7; }
+.footer__contact {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ========== TABLE OF CONTENTS ========== */
+.toc {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.toc.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.toc__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.toc__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--black);
+  opacity: 0.25;
+  flex-shrink: 0;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.toc__label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.toc__item:hover .toc__dot {
+  opacity: 0.6;
+  transform: scale(1.4);
+}
+.toc__item:hover .toc__label {
+  opacity: 0.5;
+}
+.toc__item.active .toc__dot {
+  opacity: 0.8;
+  transform: scale(1.5);
+  background: var(--violet);
+}
+.toc__item.active .toc__label {
+  opacity: 0.5;
+  color: var(--violet);
+}
+.toc__line {
+  width: 1px;
+  height: 8px;
+  background: var(--black);
+  opacity: 0.1;
+  margin-left: 2.5px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .main__content { padding: 0 20px; }
+  .header-banner { margin-bottom: 64px; }
+  .header-banner__top { padding: 80px 24px 24px 24px; }
+  .header-banner__bottom { padding: 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .topbar { padding: 14px 20px; }
+  .topbar__cta { display: none; }
+  .cristal-card { padding: 36px 24px; margin-bottom: 64px; border-radius: 14px; }
+  .highlights { flex-direction: column; gap: 16px; margin-bottom: 64px; }
+  .section-block { margin-bottom: 64px; }
+  .infos-grid { flex-direction: column; gap: 16px; }
+  .sponsors-bar { margin-top: 64px; }
+  .footer { margin-top: 64px; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .intro { margin-bottom: 64px; }
+  .mifa-card { padding: 36px 24px; margin-bottom: 64px; border-radius: 14px; }
+  .mifa-stats { gap: 24px; }
+  .infos-grid--large { grid-template-columns: 1fr; }
+  .tarifs-grid { grid-template-columns: 1fr; }
+  .tarif-card--festival { grid-column: span 1; }
+  .toc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a href="#content-start" class="skip-link">Aller au contenu principal</a>
+
+<!-- ====== TOPBAR ====== -->
+<nav class="topbar" id="topbar" aria-label="Navigation principale">
+  <a href="#" class="topbar__logo">Annecy 2026</a>
+  <div class="topbar__right">
+    <button class="burger" id="burger" aria-label="Menu">
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ====== OVERLAY NAV ====== -->
+<div class="overlay-nav" id="overlayNav">
+  <div class="overlay-nav__inner">
+    <p class="overlay-nav__label">Programme — 21 au 27 juin</p>
+    <a href="#dim21" class="overlay-nav__link"><span>21</span>Dimanche</a>
+    <a href="#lun22" class="overlay-nav__link"><span>22</span>Lundi</a>
+    <a href="#mar23" class="overlay-nav__link"><span>23</span>Mardi</a>
+    <a href="#mer24" class="overlay-nav__link"><span>24</span>Mercredi</a>
+    <a href="#jeu25" class="overlay-nav__link"><span>25</span>Jeudi</a>
+    <a href="#ven26" class="overlay-nav__link"><span>26</span>Vendredi</a>
+    <a href="#sam27" class="overlay-nav__link"><span>27</span>Samedi</a>
+  </div>
+</div>
+
+<!-- ====== MAIN ====== -->
+<main class="main">
+
+  <!-- ====== HEADER BANNER — Z : titre haut-gauche → dates bas-droite ====== -->
+  <div class="header-banner reveal">
+    <div class="header-banner__img"></div>
+    <div class="header-banner__top">
+      <h1 class="header-banner__title">Festival International<br>du Film d'Animation</h1>
+      <p class="header-banner__edition">50e édition</p>
+    </div>
+    <div class="header-banner__bottom">
+      <span class="header-banner__slogan">L'animation prend la ville.</span>
+      <span class="header-banner__location">Annecy</span>
+      <span class="header-banner__dates">21 — 27 Juin 2026</span>
+    </div>
+    <a href="#content-start" class="scroll-arrow">
+      <span class="scroll-arrow__text">Découvrir</span>
+      <span class="scroll-arrow__icon"></span>
+    </a>
+  </div>
+
+  <div id="content-start"></div>
+
+  <div class="main__content">
+
+  <!-- ====== INTRO / EDITO ====== -->
+  <div id="sec-festival" class="intro section-block reveal">
+    <p class="section-label">Le Festival</p>
+    <h2 class="section-title">50 ans d'animation</h2>
+    <p class="intro__text">
+      Fondé en <strong>1960</strong>, le Festival International du Film d'Animation d'Annecy est le <strong>plus ancien et le plus grand festival au monde</strong> dédié à l'animation. Organisé par CITIA, il rassemble chaque année professionnels, étudiants et passionnés autour de projections, masterclasses, panels et du MIFA — le Marché International du Film d'Animation. En 2025, le festival a accueilli <strong>18 200 accrédités</strong> venus de <strong>118 pays</strong>, avec plus de <strong>350 projections</strong> sur 7 jours. Pour cette 50e édition anniversaire, Annecy célèbre un demi-siècle de découvertes et de Cristaux.
+    </p>
+  </div>
+
+  <!-- ====== CRISTAL D'HONNEUR ====== -->
+  <div id="sec-cristal" class="cristal-card reveal">
+    <div class="cristal-card__shapes">
+      <div class="shape-tri-1"></div>
+      <div class="shape-tri-2"></div>
+    </div>
+    <div class="grain-overlay"></div>
+    <div class="cristal-card__content">
+      <p class="cristal-card__label">Cristal d'Honneur 2026</p>
+      <h2 class="cristal-card__name">Mike<br>Judge</h2>
+      <div class="cristal-card__bottom">
+        <div class="cristal-card__meta">
+          <p class="cristal-card__desc">Réalisateur, scénariste et animateur américain. Créateur de Beavis and Butt-Head, King of the Hill et Silicon Valley. Pionnier de l'animation satirique depuis les années 90.</p>
+          <span class="tag tag--ceremonie">Cérémonie · Mercredi 24</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== HIGHLIGHTS ====== -->
+  <div class="highlights reveal">
+    <div class="highlight-card highlight-card--now">
+      <p class="highlight-card__overline"><span class="pulse-dot"></span>En ce moment</p>
+      <p class="highlight-card__title">Masterclass<br>Michel Gondry</p>
+      <p class="highlight-card__time">18:00 — Bonlieu</p>
+      <span class="tag tag--masterclass" style="margin-top: 12px;">Masterclass</span>
+    </div>
+    <div class="highlight-card">
+      <p class="highlight-card__overline">Sélection</p>
+      <p class="highlight-card__number">300+</p>
+      <p class="highlight-card__text">Films sélectionnés</p>
+    </div>
+    <div class="highlight-card">
+      <p class="highlight-card__overline">International</p>
+      <p class="highlight-card__number" style="color: var(--blue);">118</p>
+      <p class="highlight-card__text">Pays représentés</p>
+    </div>
+  </div>
+
+  <!-- ====== MIFA ====== -->
+  <div id="sec-mifa" class="mifa-card reveal">
+    <p class="mifa-card__label">Marché International</p>
+    <h2 class="mifa-card__title">MIFA 2026</h2>
+    <p class="mifa-card__desc">Le Marché International du Film d'Animation, créé en 1985, est le rendez-vous incontournable de l'industrie. Pitchs, conférences, recrutement et networking se tiennent à l'Impérial Palace du 23 au 26 juin.</p>
+    <div class="mifa-stats">
+      <div>
+        <p class="mifa-stat__number">6 550</p>
+        <p class="mifa-stat__text">Professionnels accrédités</p>
+      </div>
+      <div>
+        <p class="mifa-stat__number">196</p>
+        <p class="mifa-stat__text">Stands exposants</p>
+      </div>
+      <div>
+        <p class="mifa-stat__number">7 000 m²</p>
+        <p class="mifa-stat__text">Surface d'exposition</p>
+      </div>
+      <div>
+        <p class="mifa-stat__number">70+</p>
+        <p class="mifa-stat__text">Pays représentés</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROGRAMME ====== -->
+  <div id="sec-programme" class="section-block reveal">
+    <p class="section-label">Programme</p>
+    <h2 class="section-title">Jour par jour</h2>
+
+    <details id="dim21" class="type-mixed">
+      <summary>Dimanche 21 — Ouverture <span class="day-date">21.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00</span>
+          <div>
+            <div class="day-event__title">Accueil & Accréditations</div>
+            <div class="day-event__venue">Hall Bonlieu</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div>
+            <div class="day-event__title">Séance d'Ouverture — Courts Métrages</div>
+            <div class="day-event__venue">Bonlieu Grande Salle</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">18:00</span>
+          <div>
+            <div class="day-event__title">Masterclass Michel Gondry</div>
+            <div class="day-event__detail">"De l'image au mouvement : 30 ans de désordre créatif"</div>
+            <span class="tag tag--masterclass">Masterclass</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">20:30</span>
+          <div>
+            <div class="day-event__title">Cocktail d'Ouverture</div>
+            <div class="day-event__venue">Terrasse du Pâquier</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">22:00</span>
+          <div>
+            <div class="day-event__title">Midnight Shorts</div>
+            <span class="tag tag--hors-competition">Hors Compétition</span>
+          </div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="lun22" class="type-competition">
+      <summary>Lundi 22 — Courts Métrages / MIFA <span class="day-date">22.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">09:30</span>
+          <div>
+            <div class="day-event__title">MIFA Conférence d'ouverture</div>
+            <div class="day-event__venue">Impérial Palace</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">11:00</span>
+          <div>
+            <div class="day-event__title">Compétition Courts Métrages Programme A</div>
+            <div class="day-event__venue">Bonlieu</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div>
+            <div class="day-event__title">Masterclass Joanna Quinn</div>
+            <div class="day-event__detail">"Le corps animé"</div>
+            <span class="tag tag--masterclass">Masterclass</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">16:00</span>
+          <div><div class="day-event__title">Compétition Courts Métrages Programme B</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">18:00</span>
+          <div>
+            <div class="day-event__title">MIFA Campus Student Pitch</div>
+            <div class="day-event__detail">GOBELINS · La Poudrière · MOME · Rubika</div>
+            <span class="tag tag--mifa-campus">MIFA Campus</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">20:00</span>
+          <div>
+            <div class="day-event__title">Projection Plein Air — "Arco" — Ugo Bienvenu</div>
+            <span class="tag tag--plein-air">Plein Air</span>
+          </div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="mar23" class="type-competition">
+      <summary>Mardi 23 — Longs Métrages / Exhibitions <span class="day-date">23.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00</span>
+          <div><div class="day-event__title">Compétition Longs Métrages Programme A</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">11:30</span>
+          <div>
+            <div class="day-event__title">Panel Animation & IA</div>
+            <div class="day-event__detail">"Outils du futur ou fin de l'artisan ?"</div>
+            <span class="tag tag--panel">Panel</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div><div class="day-event__title">Compétition Longs Métrages Programme B</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">15:30</span>
+          <div>
+            <div class="day-event__title">Séance de Dédicaces</div>
+            <div class="day-event__venue">Hall Bonlieu</div>
+            <span class="tag tag--public">Grand Public</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">17:00</span>
+          <div>
+            <div class="day-event__title">Exposition "Arcane : The Exhibition"</div>
+            <div class="day-event__detail">Fortiche × Riot Games</div>
+            <span class="tag tag--exposition">Exposition</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">20:30</span>
+          <div>
+            <div class="day-event__title">Midnight Shorts Sélection Off-Limits</div>
+            <span class="tag tag--off-limits">Off-Limits</span>
+          </div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="mer24" class="type-masterclass">
+      <summary>Mercredi 24 — Séries / VR / Récompenses <span class="day-date">24.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00</span>
+          <div>
+            <div class="day-event__title">Compétition Séries Programme A</div>
+            <div class="day-event__venue">Bonlieu Petite Salle</div>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">11:00</span>
+          <div>
+            <div class="day-event__title">Tech Workshops MIFA</div>
+            <div class="day-event__detail">SideFX · TVPaint · Procreate · Blender</div>
+            <span class="tag tag--mifa-campus">MIFA Campus</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div><div class="day-event__title">Compétition VR & Oeuvres Immersives</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">16:00</span>
+          <div>
+            <div class="day-event__title">Panel Femmes dans l'Animation</div>
+            <div class="day-event__detail">10 ans Women in Animation</div>
+            <span class="tag tag--panel">Panel</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">18:00</span>
+          <div>
+            <div class="day-event__title">Cérémonie Cristal Honorifique — Mike Judge</div>
+            <span class="tag tag--ceremonie">Cérémonie</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">22:00</span>
+          <div>
+            <div class="day-event__title">Soirée Officielle</div>
+            <div class="day-event__venue">Impérial Palace</div>
+          </div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="jeu25" class="type-mixed">
+      <summary>Jeudi 25 — Films de Fin d'Études <span class="day-date">25.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00</span>
+          <div><div class="day-event__title">Compétition Films de Fin d'Études Programme A</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">12:00</span>
+          <div>
+            <div class="day-event__title">Déjeuner MIFA Studios Recruteurs</div>
+            <div class="day-event__detail">Disney · Illumination · LAIKA · Netflix</div>
+            <span class="tag tag--industrie">Industrie</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div><div class="day-event__title">Compétition Films de Fin d'Études Programme B</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">17:00</span>
+          <div>
+            <div class="day-event__title">Masterclass Matt Groening</div>
+            <div class="day-event__detail">"Les Simpson, 35 ans après"</div>
+            <span class="tag tag--masterclass">Masterclass</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">20:00</span>
+          <div>
+            <div class="day-event__title">Projection Plein Air Programme Famille</div>
+            <span class="tag tag--public">Grand Public</span>
+          </div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="ven26" class="type-masterclass">
+      <summary>Vendredi 26 — Contrechamp / Clôture <span class="day-date">26.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00</span>
+          <div><div class="day-event__title">Compétition Contrechamp Longs Métrages</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">11:30</span>
+          <div>
+            <div class="day-event__title">Panel Studio Warner Bros. Animation</div>
+            <span class="tag tag--panel">Panel</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div><div class="day-event__title">Compétition Contrechamp Courts Métrages</div></div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">16:30</span>
+          <div>
+            <div class="day-event__title">Avant-Première "Elio" — Pixar</div>
+            <span class="tag tag--exclusivite">Exclusivité</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">20:00</span>
+          <div>
+            <div class="day-event__title">Cérémonie de Clôture & Palmarès</div>
+            <div class="day-event__venue">Bonlieu Grande Salle</div>
+            <span class="tag tag--ceremonie">Cérémonie</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">22:30</span>
+          <div><div class="day-event__title">Midnight Specials Nuit de Clôture</div></div>
+        </div>
+      </div></div>
+    </details>
+
+    <details id="sam27" class="type-public">
+      <summary>Samedi 27 — Grand Public · Entrée Libre <span class="day-date">27.06</span></summary>
+      <div class="day-content"><div class="day-content__inner">
+        <div class="day-event">
+          <span class="day-event__time">10:00→22:00</span>
+          <div>
+            <div class="day-event__title">Journée Grand Public</div>
+            <div class="day-event__detail">Animations · Cosplay · Ateliers · Dédicaces</div>
+            <span class="tag tag--public">Grand Public</span>
+          </div>
+        </div>
+        <div class="day-event">
+          <span class="day-event__time">14:00</span>
+          <div><div class="day-event__title">Rétrospective "60 ans de cristaux"</div></div>
+        </div>
+      </div></div>
+    </details>
+  </div>
+
+  <!-- ====== TARIFS ====== -->
+  <div id="sec-tarifs" class="section-block reveal">
+    <p class="section-label">Tarifs</p>
+    <h2 class="section-title">Accréditations 2026</h2>
+    <div class="tarifs-grid">
+      <article class="tarif-card tarif-card--festival">
+        <span class="tarif-card__tag">Grand public</span>
+        <h3 class="tarif-card__name">Festival</h3>
+        <p class="tarif-card__sub">Accès complet aux projections et événements</p>
+        <hr class="tarif-card__sep">
+        <div class="tarif-card__prices">
+          <div class="tarif-price-row tarif-price-row--best">
+            <span class="tarif-price-row__label" lang="en">Early Bird</span>
+            <span class="tarif-price-row__value">85 €</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label" lang="en">Standard</span>
+            <span class="tarif-price-row__value">100 €</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tardif</span>
+            <span class="tarif-price-row__value">110 €</span>
+          </div>
+        </div>
+        <a href="#" class="tarif-card__cta" role="button">Réserver</a>
+      </article>
+
+      <article class="tarif-card tarif-card--etudiant">
+        <span class="tarif-card__tag">Étudiant</span>
+        <h3 class="tarif-card__name">Étudiant</h3>
+        <p class="tarif-card__sub">Tarif réduit sur présentation de carte</p>
+        <hr class="tarif-card__sep">
+        <div class="tarif-card__prices">
+          <div class="tarif-price-row tarif-price-row--best">
+            <span class="tarif-price-row__label" lang="en">Early Bird</span>
+            <span class="tarif-price-row__value">75 €</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label" lang="en">Standard</span>
+            <span class="tarif-price-row__value">85 €</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tardif</span>
+            <span class="tarif-price-row__value">95 €</span>
+          </div>
+        </div>
+        <a href="#" class="tarif-card__cta" role="button">Réserver</a>
+      </article>
+
+      <article class="tarif-card tarif-card--mifa">
+        <span class="tarif-card__tag">Professionnel</span>
+        <h3 class="tarif-card__name">Mifa</h3>
+        <p class="tarif-card__sub">Marché international du film d'animation</p>
+        <hr class="tarif-card__sep">
+        <div class="tarif-card__prices">
+          <div class="tarif-price-row tarif-price-row--best">
+            <span class="tarif-price-row__label" lang="en">Early Bird</span>
+            <span class="tarif-price-row__value">420 € HT</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label" lang="en">Standard</span>
+            <span class="tarif-price-row__value">509 € HT</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tardif</span>
+            <span class="tarif-price-row__value">600 € HT</span>
+          </div>
+        </div>
+        <a href="#" class="tarif-card__cta" role="button">Réserver</a>
+      </article>
+
+      <article class="tarif-card tarif-card--online">
+        <span class="tarif-card__tag" lang="en">Digital</span>
+        <h3 class="tarif-card__name" lang="en">Mifa Online</h3>
+        <p class="tarif-card__sub">Accès digital au marché professionnel</p>
+        <hr class="tarif-card__sep">
+        <div class="tarif-card__prices">
+          <div class="tarif-price-row tarif-price-row--best">
+            <span class="tarif-price-row__label" lang="en">Early Bird</span>
+            <span class="tarif-price-row__value">150 € HT</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label" lang="en">Standard</span>
+            <span class="tarif-price-row__value">170 € HT</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tardif</span>
+            <span class="tarif-price-row__value">170 € HT</span>
+          </div>
+        </div>
+        <a href="#" class="tarif-card__cta" role="button">Réserver</a>
+      </article>
+
+      <article class="tarif-card tarif-card--pass74">
+        <span class="tarif-card__tag">Résidents 74</span>
+        <h3 class="tarif-card__name">Pass 74</h3>
+        <p class="tarif-card__sub">Résidents de Haute-Savoie uniquement</p>
+        <hr class="tarif-card__sep">
+        <p class="tarif-card__notice">Disponible uniquement à partir du 29 avril</p>
+        <div class="tarif-card__prices">
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tarif plein</span>
+            <span class="tarif-price-row__value">30 €</span>
+          </div>
+          <div class="tarif-price-row">
+            <span class="tarif-price-row__label">Tarif réduit</span>
+            <span class="tarif-price-row__value">20 €</span>
+          </div>
+        </div>
+        <a href="#" class="tarif-card__cta" role="button">Réserver</a>
+      </article>
+    </div>
+  </div>
+
+  <!-- ====== INFOS PRATIQUES ====== -->
+  <div id="sec-pratique" class="section-block reveal">
+    <p class="section-label">Pratique</p>
+    <h2 class="section-title">Venir au festival</h2>
+    <div class="infos-grid--large">
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7H9l2-7H7l-2 2H2l2-4l-2-4h3l2 2h4L9 3h3z"/></svg>Accès</h3>
+        <p class="info-card__text">
+          <strong>Avion :</strong> Genève (50 km, ~45 min)<br>
+          Lyon Saint-Exupéry (125 km, ~1h30)<br>
+          <strong>Train :</strong> TGV Paris ~3h30<br>
+          Gare d'Annecy à 5 min à pied<br>
+          <strong>Voiture :</strong> A41 / A40, parking ~15 €/jour<br>
+          <strong>Sur place :</strong> Navette gratuite<br>Bonlieu ↔ Impérial Palace
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg>Lieux</h3>
+        <p class="info-card__text">
+          <strong>Bonlieu Scène Nationale</strong><br>1 rue Jean Jaurès<br>
+          <strong>Impérial Palace</strong> (MIFA)<br>Allée de l'Impérial<br>
+          <strong>Pathé Annecy</strong><br>7 avenue de Brogny<br>
+          <strong>Le Pâquier</strong><br>Projections plein air
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0m17 8v-3H2m0-6v9m10-3h10v-2a3 3 0 0 0-3-3h-7z"/></svg>Hébergement</h3>
+        <p class="info-card__text">
+          Hôtels centre : 120-250 €/nuit<br>
+          Budget (Ibis, etc.) : 90-140 €/nuit<br>
+          Airbnb vieille ville : 100-200 €/nuit<br>
+          Camping : 50-70 €/nuit<br>
+          <strong>Réserver 6-8 mois à l'avance</strong>
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 16a5 5 0 1 0 10 0a5 5 0 1 0-10 0m14 3a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/><path d="M19 17a3 3 0 0 0-3-3h-3.4M3 3h1a2 2 0 0 1 2 2v6m0-3h11m-2 0v6"/></g></svg>Accessibilité</h3>
+        <p class="info-card__text">
+          Navette PMR gratuite avec rampes<br>
+          Places réservées en salle<br>
+          Toilettes adaptées sur chaque site<br>
+          Référent accessibilité présent<br>
+          Contact : accessibilite@citia.org
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v2m-7.07.93l1.41 1.41M20 12h2m-2.93-7.07l-1.41 1.41m-1.713 6.31a4 4 0 0 0-5.925-4.128M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6"/></svg>Météo (fin juin)</h3>
+        <p class="info-card__text">
+          Moyenne : 23°C le jour, 11°C le soir<br>
+          ~7h d'ensoleillement/jour<br>
+          Orages possibles l'après-midi<br>
+          Prévoir couches + veste de pluie
+        </p>
+      </div>
+      <div class="info-card">
+        <h3 class="info-card__title"><svg class="info-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></g></svg>Bon à savoir</h3>
+        <p class="info-card__text">
+          Enregistrement interdit en salle<br>
+          Grands sacs non autorisés<br>
+          Annulation : remboursement 70%<br>avant le 12 mai 2026<br>
+          Badge perdu : 30 € de remplacement
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SPONSORS ====== -->
+  <div id="sec-partenaires" class="sponsors-bar reveal">
+    <div class="sponsors-row">
+      <p class="sponsors-row__label">Partenaires Officiels</p>
+      <p class="sponsors-row__list">CNC · Ville d'Annecy · Région Auvergne-Rhône-Alpes</p>
+    </div>
+    <div class="sponsors-row">
+      <p class="sponsors-row__label">Partenaires Industrie</p>
+      <p class="sponsors-row__list">Netflix · Riot Games · Ubisoft · Blender Foundation · Autodesk · Epic Games</p>
+    </div>
+    <div class="sponsors-row">
+      <p class="sponsors-row__label">Partenaires Pédagogiques</p>
+      <p class="sponsors-row__list">GOBELINS · La Poudrière · Rubika · MOME Budapest</p>
+    </div>
+    <div class="sponsors-row">
+      <p class="sponsors-row__label">Médias</p>
+      <p class="sponsors-row__list">Animation Magazine · Variety · ARTE</p>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <div class="footer">
+    <div>
+      <span class="footer__left">Annecy 2026 — Organisé par CITIA</span>
+      <p class="footer__contact">annecyfestival.com · accreditation@citia.org · +33 (0)4 50 10 09 00</p>
+    </div>
+    <div>
+      <div class="footer__socials">
+        <a href="#" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5A4.25 4.25 0 0 0 20.5 16.25v-8.5A4.25 4.25 0 0 0 16.25 3.5Zm4.25 3.25a5.25 5.25 0 1 1 0 10.5 5.25 5.25 0 0 1 0-10.5Zm0 1.5a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm5.5-1.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+        </a>
+        <a href="#" aria-label="X">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073Z"/></svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /.main__content -->
+<!-- ====== TABLE OF CONTENTS ====== -->
+<nav class="toc" id="toc">
+  <a href="#sec-festival" class="toc__item" data-section="sec-festival">
+    <span class="toc__dot"></span><span class="toc__label">Festival</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-cristal" class="toc__item" data-section="sec-cristal">
+    <span class="toc__dot"></span><span class="toc__label">Cristal</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-mifa" class="toc__item" data-section="sec-mifa">
+    <span class="toc__dot"></span><span class="toc__label">MIFA</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-programme" class="toc__item" data-section="sec-programme">
+    <span class="toc__dot"></span><span class="toc__label">Programme</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-tarifs" class="toc__item" data-section="sec-tarifs">
+    <span class="toc__dot"></span><span class="toc__label">Tarifs</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-pratique" class="toc__item" data-section="sec-pratique">
+    <span class="toc__dot"></span><span class="toc__label">Pratique</span>
+  </a>
+  <div class="toc__line"></div>
+  <a href="#sec-partenaires" class="toc__item" data-section="sec-partenaires">
+    <span class="toc__dot"></span><span class="toc__label">Partenaires</span>
+  </a>
+</nav>
+
+</main>
+
+<!-- ====== JS ====== -->
+<script>
+(function() {
+  /* Scroll reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  /* Burger toggle */
+  const burger = document.getElementById('burger');
+  const overlay = document.getElementById('overlayNav');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    overlay.classList.toggle('open');
+    document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+  });
+
+  /* Close overlay on link click */
+  overlay.querySelectorAll('.overlay-nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('active');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* Topbar background on scroll */
+  const topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => {
+    topbar.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  /* Animated collapsibles */
+  document.querySelectorAll('details').forEach(detail => {
+    const inner = detail.querySelector('.day-content__inner');
+    if (!inner) return;
+
+    // Init: if open, set natural height; if closed, collapse
+    if (detail.open) {
+      inner.style.height = 'auto';
+      inner.style.opacity = '1';
+    } else {
+      inner.style.height = '0';
+      inner.style.opacity = '0';
+      inner.style.paddingTop = '0';
+      inner.style.paddingBottom = '0';
+    }
+
+    detail.querySelector('summary').addEventListener('click', (e) => {
+      e.preventDefault();
+
+      if (detail.open) {
+        // Closing: lock current height, then animate to 0
+        inner.style.height = inner.scrollHeight + 'px';
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            inner.style.height = '0';
+            inner.style.opacity = '0';
+            inner.style.paddingTop = '0';
+            inner.style.paddingBottom = '0';
+          });
+        });
+        inner.addEventListener('transitionend', function handler(ev) {
+          if (ev.propertyName !== 'height') return;
+          detail.removeAttribute('open');
+          inner.removeEventListener('transitionend', handler);
+        });
+      } else {
+        // Opening: set to 0, open, then animate to natural height
+        inner.style.height = '0';
+        inner.style.opacity = '0';
+        inner.style.paddingTop = '0';
+        inner.style.paddingBottom = '0';
+        detail.setAttribute('open', '');
+        const h = inner.scrollHeight;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            inner.style.height = h + 'px';
+            inner.style.opacity = '1';
+            inner.style.paddingTop = '';
+            inner.style.paddingBottom = '';
+          });
+        });
+        inner.addEventListener('transitionend', function handler(ev) {
+          if (ev.propertyName !== 'height') return;
+          inner.style.height = 'auto';
+          inner.removeEventListener('transitionend', handler);
+        });
+      }
+    });
+  });
+
+  /* TOC: show/hide on scroll + active section tracking */
+  const toc = document.getElementById('toc');
+  const tocItems = toc.querySelectorAll('.toc__item');
+  const sectionIds = Array.from(tocItems).map(a => a.dataset.section);
+  const tocSections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  const tocOffset = 200;
+
+  function updateToc() {
+    const pastHero = window.scrollY > window.innerHeight * 0.8;
+    toc.classList.toggle('visible', pastHero);
+
+    let activeId = sectionIds[0];
+    for (const section of tocSections) {
+      if (section.getBoundingClientRect().top < tocOffset) {
+        activeId = section.id;
+      }
+    }
+    tocItems.forEach(item => {
+      item.classList.toggle('active', item.dataset.section === activeId);
+    });
+  }
+
+  tocItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(item.dataset.section);
+      if (!target) return;
+      const top = target.getBoundingClientRect().top + window.scrollY - tocOffset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', updateToc, { passive: true });
+  updateToc();
+})();
+</script>
+</body>
+</html>
